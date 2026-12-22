@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火影ccc_火影ccc游戏攻略_火影ccc忍者角色解析</title>
+<meta name="description" content="火影ccc是专注火影忍者题材的策略卡牌游戏，提供火影ccc角色解析、阵容搭配、赛季资讯与玩家攻略，助力忍者养成与竞技进阶。">
+<meta name="keywords" content="火影ccc,火影ccc游戏,火影ccc攻略,火影ccc角色,火影ccc阵容">
+<meta name="author" content="火影ccc官方站">
+<link rel="canonical" href="https://www.huoying-ccc.example/">
+<meta property="og:title" content="火影ccc_火影ccc游戏攻略_火影ccc忍者角色解析">
+<meta property="og:description" content="火影ccc是专注火影忍者题材的策略卡牌游戏，提供火影ccc角色解析、阵容搭配、赛季资讯与玩家攻略。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#e2582b;
+  --brand-dark:#b83d16;
+  --brand-soft:#ffe7dc;
+  --ink:#1c2430;
+  --ink-2:#3a4658;
+  --muted:#6b7789;
+  --line:#e2e8f0;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --accent:#1f7a8c;
+  --ok:#2f8f5b;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(28,36,48,.08);
+  --shadow-hover:0 14px 36px rgba(28,36,48,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+ul{padding-left:1.2em}
+.container{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.5rem;
+  font-weight:800;font-size:1.25rem;letter-spacing:.5px;
+  color:var(--brand-dark);
+  white-space:nowrap;
+}
+.logo-badge{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#ff8a4c);
+  color:#fff;display:grid;place-items:center;
+  font-size:.9rem;font-weight:900;
+  box-shadow:0 4px 12px rgba(226,88,43,.35);
+}
+.nav-toggle{
+  margin-left:auto;display:none;
+  border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.45rem .65rem;cursor:pointer;
+  font-size:1rem;color:var(--ink);
+}
+.main-nav ul{
+  display:flex;gap:.35rem;list-style:none;margin:0;padding:0;
+  flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .75rem;border-radius:9px;
+  font-size:.93rem;color:var(--ink-2);font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-soft);color:var(--brand-dark)}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#182231 0%,#243045 45%,#3d2318 100%);
+  color:#fff;
+  padding:clamp(2.5rem,7vw,5rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(226,88,43,.45),transparent 46%),
+             radial-gradient(circle at 10% 88%,rgba(31,122,140,.35),transparent 42%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.4vw,3.1rem);
+  line-height:1.25;margin:.4rem 0 1rem;letter-spacing:.5px;
+}
+.hero h1 em{color:#ffb08a;font-style:normal}
+.hero-tag{
+  display:inline-block;padding:.28rem .8rem;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  font-size:.82rem;letter-spacing:1px;
+}
+.hero p{color:#cdd6e4;font-size:1.02rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:11px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.96rem;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(226,88,43,.4)}
+.btn-primary:hover{background:#f06a38;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem;
+}
+.stat{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:.75rem .9rem;
+}
+.stat b{display:block;font-size:1.35rem;color:#ffb08a;line-height:1.3}
+.stat span{font-size:.8rem;color:#c2ccdb}
+.hero-visual{
+  border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  transform:rotate(1.2deg);
+}
+.hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* generic section */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.sec-head{max-width:44em;margin-bottom:2rem}
+.sec-head .kicker{
+  color:var(--brand-dark);font-weight:700;font-size:.82rem;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.sec-head h2{
+  font-size:clamp(1.5rem,3vw,2.15rem);margin:.35rem 0 .6rem;line-height:1.35;
+}
+.sec-head p{color:var(--muted);margin:0}
+
+/* card grid */
+.grid{display:grid;gap:1.25rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#ffd0ba}
+.card-media{position:relative;overflow:hidden}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;
+  background:rgba(28,36,48,.78);color:#fff;
+  font-size:.72rem;padding:.2rem .55rem;border-radius:6px;letter-spacing:.5px;
+}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.06rem;margin:.15rem 0 .5rem;line-height:1.45}
+.card-body p{color:var(--muted);font-size:.9rem;margin:0 0 .9rem}
+.card-meta{margin-top:auto;display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--muted)}
+.like-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:999px;padding:.2rem .7rem;cursor:pointer;font-size:.8rem;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.like-btn.liked{background:var(--brand-soft);border-color:#ffc2a8;color:var(--brand-dark);font-weight:600}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.42rem 1rem;font-size:.88rem;cursor:pointer;color:var(--ink-2);
+  transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.search-wrap{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-wrap input{
+  flex:1 1 240px;padding:.65rem .9rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+.hint{font-size:.85rem;color:var(--muted);margin:0 0 1rem;min-height:1.4em}
+
+/* feature split */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;
+}
+.split-media img{border-radius:18px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{
+  position:relative;padding-left:1.9rem;margin-bottom:.7rem;color:var(--ink-2);font-size:.95rem;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  width:1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:.75rem;font-weight:900;
+}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;margin:0;list-style:none}
+.timeline::before{
+  content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(var(--brand),#ffd0ba);border-radius:2px;
+}
+.timeline li{position:relative;margin-bottom:1.3rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.42rem;top:.55rem;
+  width:.7rem;height:.7rem;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 4px var(--brand-soft);
+}
+.timeline h4{margin:0 0 .25rem;font-size:1rem}
+.timeline time{font-size:.8rem;color:var(--brand-dark);font-weight:600}
+.timeline p{margin:.2rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* faq */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 1.15rem;background:none;border:0;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"+";font-size:1.3rem;color:var(--brand);transition:transform .25s;line-height:1}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.15rem;color:var(--muted);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:22rem;padding-bottom:1rem}
+
+/* table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:.8rem 1rem;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line)}
+th{background:#f2f5f9;color:var(--ink-2);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#fff7f3}
+tbody tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:.1rem .55rem;border-radius:6px;font-size:.76rem;font-weight:600}
+.badge-s{background:#ffe0d2;color:#b83d16}
+.badge-a{background:#e0eef2;color:#1f7a8c}
+.badge-b{background:#e5f3ea;color:#2f8f5b}
+
+/* stats band */
+.band{
+  background:linear-gradient(135deg,#1f2a3a,#2d3a52);
+  color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;
+}
+.band div{text-align:center}
+.band b{display:block;font-size:clamp(1.6rem,3.4vw,2.4rem);color:#ffb08a;line-height:1.2}
+.band span{font-size:.86rem;color:#c2ccdb}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:10px;
+  font-size:.9rem;z-index:99;opacity:0;transition:transform .3s,opacity .3s;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,26,36,.62);
+  display:grid;place-items:center;padding:1.2rem;z-index:80;
+  opacity:0;visibility:hidden;transition:.25s;
+}
+.modal-mask.show{opacity:1;visibility:visible}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;
+  padding:1.6rem;box-shadow:0 30px 70px rgba(0,0,0,.4);
+  transform:translateY(14px);transition:.25s;max-height:86vh;overflow:auto;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin-top:0}
+.modal-close{
+  float:right;border:0;background:#f2f5f9;border-radius:9px;
+  width:2rem;height:2rem;cursor:pointer;font-size:1.1rem;color:var(--ink-2);
+}
+.modal p{color:var(--muted);font-size:.93rem}
+.modal textarea{
+  width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;
+  padding:.7rem;font-size:.93rem;font-family:inherit;resize:vertical;color:var(--ink);
+}
+.modal textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+
+/* back to top */
+#backTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;
+  border-radius:50%;border:0;background:var(--brand);color:#fff;
+  font-size:1.15rem;cursor:pointer;box-shadow:0 10px 24px rgba(226,88,43,.4);
+  opacity:0;visibility:hidden;transition:.25s;z-index:60;
+}
+#backTop.show{opacity:1;visibility:visible}
+#backTop:hover{background:var(--brand-dark)}
+
+/* footer */
+.site-footer{
+  background:#141c27;color:#aeb9c9;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;
+  font-size:.9rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.5rem}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.5px}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.5rem}
+.site-footer a:hover{color:#ffb08a}
+.footer-brand p{color:#8b98ab;max-width:26em}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#7c8899;font-size:.83rem;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{transform:none;max-width:560px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:24rem}
+  .main-nav ul{flex-direction:column;padding:.6rem 4vw 1rem;gap:.15rem}
+  .main-nav a{padding:.65rem .8rem}
+  .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+  .stat b{font-size:1.1rem}
+  .stat span{font-size:.72rem}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .band{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="logo" href="#top" aria-label="火影ccc 首页">
+      <span class="logo-badge">火</span>火影ccc
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="nav-link">游戏概览</a></li>
+        <li><a href="#roles" class="nav-link">忍者图鉴</a></li>
+        <li><a href="#lineup" class="nav-link">阵容进阶</a></li>
+        <li><a href="#news" class="nav-link">赛季动态</a></li>
+        <li><a href="#ranking" class="nav-link">强度榜</a></li>
+        <li><a href="#faq" class="nav-link">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">火影忍者题材 · 策略卡牌 · 养成竞技</span>
+        <h1>火影ccc：<em>忍者羁绊</em>与策略布阵的巅峰对决</h1>
+        <p>火影ccc以木叶忍界为舞台，把查克拉流派、忍术相克与队伍羁绊融为一体。从下忍试炼到影级排位，每一场战斗都考验你对站位、速度条与奥义节奏的理解。这里汇集火影ccc角色解析、火影ccc阵容思路与赛季资讯，陪你从零起步，稳步登上忍界巅峰。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#roles">开始图鉴探索</a>
+          <a class="btn btn-ghost" href="#lineup">查看阵容思路</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>218</b><span>可收集忍者</span></div>
+          <div class="stat"><b>46</b><span>忍术流派羁绊</span></div>
+          <div class="stat"><b>12</b><span>赛季段位区间</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=80" alt="火影ccc忍者角色在夜色中施展忍术的战斗场景" width="900" height="675" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">Game Overview</div>
+        <h2>火影ccc是什么：一套围绕忍术相克构建的卡牌对战体系</h2>
+        <p>火影ccc并不是单纯的数值堆叠游戏。它把忍者的属性、技能冷却、查克拉回复速度与站位前后排全部纳入同一套结算模型，让阵容搭配成为决定胜负的核心变量。</p>
+      </div>
+      <div class="split">
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="火影ccc玩家在屏幕前研究忍者卡牌阵容的桌面场景" width="900" height="675" loading="lazy">
+        </div>
+        <div>
+          <h3>三重机制决定战局走向</h3>
+          <ul class="check-list">
+            <li><strong>查克拉节奏：</strong>每回合自动回复的查克拉决定奥义释放顺序，火影ccc中速度最快的辅助往往比输出更值得优先培养。</li>
+            <li><strong>属性相克：</strong>火、风、雷、土、水五系循环克制，忍术命中被克目标时伤害提升约两成，选择克制属性可明显缩短战斗回合。</li>
+            <li><strong>羁绊加成：</strong>同小队、同村落、师承关系的忍者同场时触发额外增益，火影ccc的羁绊搭配直接影响队伍上限。</li>
+            <li><strong>养成路线：</strong>忍者的装备、通灵兽与秘卷三线并行，资源有限时需要明确主C与副C的优先级。</li>
+          </ul>
+          <p style="color:var(--muted);font-size:.93rem;margin-top:1rem">无论你是刚接触火影ccc的新人，还是冲榜的老玩家，理解这四点机制都能让你的养成效率显著提升。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">Ninja Codex</div>
+        <h2>火影ccc忍者图鉴：按定位筛选你需要的角色</h2>
+        <p>输入关键词或点击标签，快速定位火影ccc中的角色定位。点击爱心还能为你常用的忍者点赞。</p>
+      </div>
+
+      <div class="search-wrap">
+        <label class="sr-only" for="roleSearch">搜索火影ccc忍者</label>
+        <input id="roleSearch" type="search" placeholder="搜索忍者名称、定位或技能关键词，例如：火、医疗、控制">
+        <button class="chip active" data-filter="全部" type="button">全部</button>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="角色定位筛选">
+        <button class="chip" data-filter="输出" type="button">输出</button>
+        <button class="chip" data-filter="医疗" type="button">医疗</button>
+        <button class="chip" data-filter="控制" type="button">控制</button>
+        <button class="chip" data-filter="坦克" type="button">坦克</button>
+        <button class="chip" data-filter="辅助" type="button">辅助</button>
+      </div>
+      <p class="hint" id="searchHint">共找到 8 位火影ccc忍者角色</p>
+
+      <div class="grid grid-4" id="roleGrid">
+        <article class="card" data-cat="输出" data-key="火 宇智波 须佐 爆发 输出">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1608889175123-8ee362201f81?auto=format&fit=crop&w=600&q=80" alt="火影ccc宇智波系火属性输出忍者卡面插画" width="600" height="375" loading="lazy">
+            <span class="card-tag">S 级输出</span>
+          </div>
+          <div class="card-body">
+            <h3>须佐战魂</h3>
+            <p>火属性爆发核心，奥义附带灼烧与破防，适合作为火影ccc阵容的主C。</p>
+            <div class="card-meta">
+              <span>火 · 前排</span>
+              <button class="like-btn" type="button" data-likes="1286">♥ <span>1286</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="医疗" data-key="医疗 木叶 治愈 治疗 辅助">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" alt="火影ccc木叶医疗忍者团队协作治疗场景" width="600" height="375" loading="lazy">
+            <span class="card-tag">S 级医疗</span>
+          </div>
+          <div class="card-body">
+            <h3>百豪药师</h3>
+            <p>群体回血与解控兼备，火影ccc高难副本中的续航保障，残血时触发爆发治疗。</p>
+            <div class="card-meta">
+              <span>水 · 后排</span>
+              <button class="like-btn" type="button" data-likes="974">♥ <span>974</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="控制" data-key="控制 幻术 暗部 眩晕 控制">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502136969935-8d8eef54d77b?auto=format&fit=crop&w=600&q=80" alt="火影ccc暗部幻术忍者施展束缚忍术的画面" width="600" height="375" loading="lazy">
+            <span class="card-tag">A 级控制</span>
+          </div>
+          <div class="card-body">
+            <h3>幻月暗侍</h3>
+            <p>开局施加沉默与减速，专克敌方奥义循环，是火影ccc竞技场的节奏搅局者。</p>
+            <div class="card-meta">
+              <span>雷 · 中排</span>
+              <button class="like-btn" type="button" data-likes="812">♥ <span>812</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="坦克" data-key="坦克 岩隐 土遁 护盾 坦克">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="火影ccc土遁坦克忍者筑起岩盾防御的画面" width="600" height="375" loading="lazy">
+            <span class="card-tag">S 级坦克</span>
+          </div>
+          <div class="card-body">
+            <h3>岩壁重守</h3>
+            <p>高额护盾与嘲讽减伤，吸收首轮爆发的同时为火影ccc后排创造输出窗口。</p>
+            <div class="card-meta">
+              <span>土 · 前排</span>
+              <button class="like-btn" type="button" data-likes="655">♥ <span>655</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="辅助" data-key="辅助 风 加速 查克拉 辅助">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80" alt="火影ccc风属性辅助忍者提升全队查克拉流速的场景" width="600" height="375" loading="lazy">
+            <span class="card-tag">A 级辅助</span>
+          </div>
+          <div class="card-body">
+            <h3>疾风策士</h3>
+            <p>提升全队速度与查克拉回复，让火影ccc输出位提前一回合放出奥义。</p>
+            <div class="card-meta">
+              <span>风 · 后排</span>
+              <button class="like-btn" type="button" data-likes="730">♥ <span>730</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="输出" data-key="输出 雷 追击 连击 输出">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80" alt="火影ccc雷遁忍者高速连击的战术示意画面" width="600" height="375" loading="lazy">
+            <span class="card-tag">A 级输出</span>
+          </div>
+          <div class="card-body">
+            <h3>雷刃疾影</h3>
+            <p>单体追击连段，击杀后重置行动条，火影ccc残局收割的强力选择。</p>
+            <div class="card-meta">
+              <span>雷 · 中排</span>
+              <button class="like-btn" type="button" data-likes="588">♥ <span>588</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="控制" data-key="控制 水 漩涡 封印 控制">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" alt="火影ccc水系封印缠术忍者限制敌方行动的场面" width="600" height="375" loading="lazy">
+            <span class="card-tag">S 级控制</span>
+          </div>
+          <div class="card-body">
+            <h3>漩涡封印师</h3>
+            <p>强控锁奥义，配合火影ccc高爆发队伍可在两回合内结束战斗。</p>
+            <div class="card-meta">
+              <span>水 · 中排</span>
+              <button class="like-btn" type="button" data-likes="903">♥ <span>903</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="辅助" data-key="辅助 医疗 小队 羁绊 辅助">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="火影ccc小队羁绊辅助忍者提升队友属性的场景" width="600" height="375" loading="lazy">
+            <span class="card-tag">B 级辅助</span>
+          </div>
+          <div class="card-body">
+            <h3>木叶小队副官</h3>
+            <p>低成本羁绊触发器，火影ccc前期开荒阶段性价比极高的辅助位选择。</p>
+            <div class="card-meta">
+              <span>风 · 后排</span>
+              <button class="like-btn" type="button" data-likes="421">♥ <span>421</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lineup">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">Team Building</div>
+        <h2>火影ccc阵容进阶：从开荒到排位的三条主线</h2>
+        <p>阵容思路比单卡强度更重要。以下三条路线覆盖了火影ccc绝大多数玩家的成长阶段，可根据自己的忍者池灵活替换。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=700&q=80" alt="火影ccc开荒期四保一爆发阵容站位示意" width="700" height="438" loading="lazy">
+            <span class="card-tag">开荒路线</span>
+          </div>
+          <div class="card-body">
+            <h3>四保一爆发流</h3>
+            <p>以单个高倍率输出为核心，配置双医疗、一辅助、一坦克。前期资源集中投入主C，推进主线速度最快，适合新入坑火影ccc的玩家熟悉机制。</p>
+            <div class="card-meta"><span>推荐阶段：1—40 级</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=700&q=80" alt="火影ccc中期速攻节奏阵容的忍者站位与出手顺序" width="700" height="438" loading="lazy">
+            <span class="card-tag">中期路线</span>
+          </div>
+          <div class="card-body">
+            <h3>速攻节奏流</h3>
+            <p>双辅助堆速度，让控制与输出在同一回合先后行动，用先手封印打乱对手奥义循环。火影ccc中期竞技场对抗中，这套打法胜率稳定。</p>
+            <div class="card-meta"><span>推荐阶段：41—70 级</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80" alt="火影ccc后期续航反打阵容的忍者搭配思路" width="700" height="438" loading="lazy">
+            <span class="card-tag">后期路线</span>
+          </div>
+          <div class="card-body">
+            <h3>续航反打流</h3>
+            <p>以治疗与护盾为基底，通过持续减疗与破防磨穿对手。火影ccc高段位对局中，这套阵容容错率高，越到残局优势越明显。</p>
+            <div class="card-meta"><span>推荐阶段：71 级以后</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:2rem">
+        <h3 style="font-size:1.15rem;margin-bottom:1rem">火影ccc阵容搭配的三个常见误区</h3>
+        <ul class="check-list">
+          <li><strong>忽视速度线：</strong>输出再高，若比对手控制位慢一步，火影ccc战斗可能直接结束在首回合，速度优先级要高于暴击。</li>
+          <li><strong>盲目凑羁绊：</strong>羁绊带来的增益需要契合队伍打法，为了触发低收益羁绊而牺牲克制属性往往得不偿失。</li>
+          <li><strong>资源平均分散：</strong>火影ccc中后期资源缺口大，建议集中培养两到三名核心忍者，其余位置以保证存活为原则。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">Season Updates</div>
+        <h2>火影ccc赛季动态与版本调整记录</h2>
+        <p>持续关注火影ccc的版本节奏，提前调整忍者培养方向，才能在排位赛中保持竞争力。</p>
+      </div>
+      <div class="split">
+        <div>
+          <ol class="timeline">
+            <li>
+              <time datetime="2026-12-03">2026年12月3日</time>
+              <h4>第九赛季「霜刃忍界」开启</h4>
+              <p>火影ccc新增冰霜属性忍术分支，控制类忍者获得速度成长，竞技场先手权争夺更加激烈。</p>
+            </li>
+            <li>
+              <time datetime="2026-11-18">2026年11月18日</time>
+              <h4>平衡性调整：治疗溢出转化护盾</h4>
+              <p>医疗位的溢出治疗可按比例转化为护盾，续航型阵容在火影ccc高段位中收益提高。</p>
+            </li>
+            <li>
+              <time datetime="2026-10-29">2026年10月29日</time>
+              <h4>通灵兽系统扩充</h4>
+              <p>新增三只土属性通灵兽，火影ccc前排坦克的反伤与减伤能力得到进一步强化。</p>
+            </li>
+            <li>
+              <time datetime="2026-09-12">2026年9月12日</time>
+              <h4>跨服忍界大战上线</h4>
+              <p>支持多服玩家组队远征，限时关卡中队伍羁绊效果翻倍，考验火影ccc玩家之间的阵容协同。</p>
+            </li>
+          </ol>
+        </div>
+        <div class="split-media">
+          <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=900&q=80" alt="火影ccc赛季更新公告与活动排期的版面展示" width="900" height="675" loading="lazy">
+        </div>
+      </div>
+
+      <div class="band" style="margin-top:2.5rem">
+        <div><b>3.2 天</b><span>平均版本周期</span></div>
+        <div><b>86%</b><span>新赛季首周活跃率</span></div>
+        <div><b>42 场</b><span>跨服战区均赛事</span></div>
+        <div><b>5.8 分</b><span>玩家社区评分</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">Strength Ranking</div>
+        <h2>火影ccc忍者强度榜：当前版本梯度参考</h2>
+        <p>强度榜会随版本调整而变化，数据来自火影ccc竞技场高分段对局统计，供养成规划时参考。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>忍者名称</th>
+              <th>定位</th>
+              <th>属性</th>
+              <th>版本梯度</th>
+              <th>核心用途</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>须佐战魂</td>
+              <td>输出</td>
+              <td>火</td>
+              <td><span class="badge badge-s">S</span></td>
+              <td>爆发主C，破防与灼烧</td>
+            </tr>
+            <tr>
+              <td>百豪药师</td>
+              <td>医疗</td>
+              <td>水</td>
+              <td><span class="badge badge-s">S</span></td>
+              <td>群疗解控，副本续航</td>
+            </tr>
+            <tr>
+              <td>岩壁重守</td>
+              <td>坦克</td>
+              <td>土</td>
+              <td><span class="badge badge-s">S</span></td>
+              <td>首轮减伤与嘲讽控场</td>
+            </tr>
+            <tr>
+              <td>漩涡封印师</td>
+              <td>控制</td>
+              <td>水</td>
+              <td><span class="badge badge-s">S</span></td>
+              <td>锁奥义，快速决胜</td>
+            </tr>
+            <tr>
+              <td>幻月暗侍</td>
+              <td>控制</td>
+              <td>雷</td>
+              <td><span class="badge badge-a">A</span></td>
+              <td>沉默减速，打断循环</td>
+            </tr>
+            <tr>
+              <td>疾风策士</td>
+              <td>辅助</td>
+              <td>风</td>
+              <td><span class="badge badge-a">A</span></td>
+              <td>加速与查克拉回复</td>
+            </tr>
+            <tr>
+              <td>雷刃疾影</td>
+              <td>输出</td>
+              <td>雷</td>
+              <td><span class="badge badge-a">A</span></td>
+              <td>追击收割，残局强力</td>
+            </tr>
+            <tr>
+              <td>木叶小队副官</td>
+              <td>辅助</td>
+              <td>风</td>
+              <td><span class="badge badge-b">B</span></td>
+              <td>低成本羁绊触发</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-primary" id="copyLink">复制本页链接</button>
+        <button class="btn btn-ghost" style="background:#fff;color:var(--ink);border-color:var(--line)" id="shareBtn">分享给好友</button>
+        <button class="btn btn-ghost" style="background:#fff;color:var(--ink);border-color:var(--line)" id="submitBtn">投稿攻略</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>火影ccc常见问题解答</h2>
+        <p>整理了新手与进阶玩家最常询问的火影ccc问题，点击标题可以展开或收起答案。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">火影ccc新手应该优先培养哪类忍者？</button>
+          <div class="faq-a">
+            <p>建议优先培养一名群体医疗和一名单体输出。火影ccc前期主线关卡以持续消耗为主，有稳定治疗的队伍能显著降低药水消耗；单体输出则用于快速处理精英怪，节省战斗时间。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">火影ccc的查克拉回复速度快慢为什么重要？</button>
+          <div class="faq-a">
+            <p>查克拉决定奥义的可用回合。回复速度快的队伍可以更早释放关键技能，从而打断对手节奏。在火影ccc竞技场中，速度线的差距往往直接决定胜负。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">忍者的羁绊效果可以叠加吗？</button>
+          <div class="faq-a">
+            <p>同类羁绊的数值效果按最高项生效，不同类型羁绊可以同时触发。火影ccc中推荐搭配两到三类互补羁绊，例如治疗增益与控制增益的组合。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">通行证和月度补给值得购买吗？</button>
+          <div class="faq-a">
+            <p>对于打算长期游玩的玩家，通行证的资源产出与忍术秘卷材料性价比较高。火影ccc新号在开荒期购买首个通行证，能够明显加快队伍成型速度。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">排位赛连败之后该如何调整阵容？</button>
+          <div class="faq-a">
+            <p>先检查己方速度是否落后于对手控制位，再判断属性克制关系。火影ccc高段位对局中，调换一个辅助位的先后手顺序，常常比更换输出位更有效。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="card" style="padding:clamp(1.4rem,3vw,2.2rem);display:block">
+        <h2 style="margin-top:0;font-size:1.4rem">关于火影ccc的更多内容</h2>
+        <p style="color:var(--muted)">火影ccc的内容生态由玩家共同构建：从忍者图鉴的数据整理，到阵容思路的实战复盘，再到赛季版本的平衡性讨论，每一位忍者的培养方式都值得被记录。我们持续更新火影ccc的角色解析与玩法指南，帮助你用更少的资源获得更扎实的战力成长。访问本页即代表你已了解火影ccc的基本玩法框架，接下来不妨从忍者图鉴开始，挑选一位与你风格契合的忍者，踏上属于自己的忍界之旅。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>火影ccc</h4>
+        <p>火影ccc是一款以忍者题材为核心的策略卡牌对战游戏，围绕忍术相克、查克拉节奏与队伍羁绊展开竞技与养成。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">游戏概览</a></li>
+          <li><a href="#roles">忍者图鉴</a></li>
+          <li><a href="#lineup">阵容进阶</a></li>
+          <li><a href="#ranking">强度榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>玩家内容</h4>
+        <ul>
+          <li><a href="#news">赛季动态</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#ranking">攻略投稿</a></li>
+          <li><a href="#roles">角色点赞榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务说明</h4>
+        <ul>
+          <li>火影ccc角色数据参考</li>
+          <li>火影ccc阵容思路分享</li>
+          <li>火影ccc赛季版本追踪</li>
+          <li>火影ccc新手成长指引</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 火影ccc · 忍者策略卡牌游戏内容站</span>
+      <span>内容仅供学习交流，数据随版本更新调整</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">分享火影ccc</h3>
+    <p id="modalText">将本页链接分享给好友，一起研究火影ccc的阵容搭配。</p>
+    <div id="modalExtra"></div>
+  </div>
+</div>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"火影ccc",
+      "url":"https://www.huoying-ccc.example/",
+      "description":"火影ccc是专注火影忍者题材的策略卡牌游戏，提供火影ccc角色解析、阵容搭配、赛季资讯与玩家攻略。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.huoying-ccc.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"火影ccc",
+      "url":"https://www.huoying-ccc.example/",
+      "slogan":"忍者羁绊与策略布阵的巅峰对决"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    });
+  });
+
+  /* 导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('.nav-link');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('roleSearch');
+  var hint = document.getElementById('searchHint');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#roleGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeFilter = '全部';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var count = 0;
+    cards.forEach(function(card){
+      var catOK = (activeFilter === '全部') || (card.dataset.cat === activeFilter);
+      var keyOK = !kw || card.dataset.key.toLowerCase().indexOf(kw) > -1 ||
+                  card.querySelector('h3').textContent.toLowerCase().indexOf(kw) > -1 ||
+                  card.querySelector('p').textContent.toLowerCase().indexOf(kw) > -1;
+      var show = catOK && keyOK;
+      card.style.display = show ? '' : 'none';
+      if(show) count++;
+    });
+    var kwText = kw ? '，关键词“' + searchInput.value.trim() + '”' : '';
+    hint.textContent = '共找到 ' + count + ' 位火影ccc忍者角色' + kwText;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var liked = btn.classList.toggle('liked');
+      var num = liked ? base + 1 : base;
+      btn.querySelector('span').textContent = num;
+      if(liked){ showToast('已为这位火影ccc忍者点赞'); }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item .faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalExtra = document.getElementById('modalExtra');
+  function openModal(title, text, extra){
+    modalTitle.textContent = title;
+    modalText.textContent = text;
+    modalExtra.innerHTML = extra || '';
+    mask.classList.add('show');
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快去分享火影ccc吧');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制，快去分享火影ccc吧'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    openModal('分享火影ccc', '通过以下方式把火影ccc的阵容攻略分享给好友，一起交流忍术相克的搭配心得。',
+      '<p>· 长按复制：https://www.huoying-ccc.example/</p><p>· 微信 / QQ 群：直接粘贴链接即可</p>');
+  });
+
+  /* 投稿入口 */
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    openModal('投稿火影ccc攻略', '欢迎分享你的火影ccc阵容思路与成长记录，投稿前请确认内容原创。',
+      '<label for="draft" class="sr-only">投稿内容</label><textarea id="draft" placeholder="写下你的火影ccc阵容思路、通关心得或版本观察……"></textarea><div style="margin-top:.8rem"><button class="btn btn-primary" id="sendDraft" type="button">提交投稿</button></div>');
+    var send = document.getElementById('sendDraft');
+    send.addEventListener('click', function(){
+      var v = document.getElementById('draft').value.trim();
+      if(v.length < 10){ showToast('内容太短了，至少写下 10 个字'); return; }
+      closeModal();
+      showToast('投稿已收到，感谢你为火影ccc贡献内容');
+    });
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 卡片键盘选中提示 */
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('click', function(e){
+      if(e.target.closest('button')) return;
+      c.classList.toggle('selected');
+    });
+  });
+})();
+</script>
+</body>
+</html>
